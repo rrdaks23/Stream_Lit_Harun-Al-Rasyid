@@ -16,14 +16,16 @@ def _parse_frontmatter(text: str) -> tuple[dict, str]:
 
 
 @st.cache_data(ttl=300, show_spinner=False)
-def load_lapangan() -> list[dict]:
+def load_lapangan(lang: str = "en") -> list[dict]:
     projects = []
     if not LAPANGAN_DIR.exists():
         return projects
     for folder in sorted(LAPANGAN_DIR.iterdir()):
         if not folder.is_dir() or folder.name.startswith(("_", ".")):
             continue
-        md_file = folder / "index.md"
+        md_file = folder / f"index.{lang}.md"
+        if not md_file.exists():
+            md_file = folder / "index.md"
         if not md_file.exists():
             continue
         meta, body = _parse_frontmatter(md_file.read_text(encoding="utf-8"))

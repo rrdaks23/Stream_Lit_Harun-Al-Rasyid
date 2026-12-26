@@ -1,24 +1,27 @@
 # 🌿 Stream_Lit_Harun-Al-Rasyid
 
-Web portofolio interaktif berbasis **Streamlit** — menampilkan riset penginderaan
-jauh kehutanan & klimatologi, sebaran lokasi proyek di Indonesia, dan dokumentasi
-project lapangan. Dibangun dengan Python, GEE, QGIS, dan folium.
+Interactive portfolio website built with **Streamlit** — showcasing forestry &
+climatology remote sensing research, an Esri-satellite map of project locations
+across Indonesia, and field project documentation. **Bilingual: English
+(default) ⇄ Bahasa Indonesia**, with auto/light/dark theme toggle.
 
-## 🗂️ Struktur
+## 🗂️ Structure
 
 ```
-app.py                     → Halaman utama: hero, peta sebaran riset, profil
+app.py                     → Router (st.navigation) + theme & language toggles
+home.py                    → "Personal Information": hero, Esri research map, profile
 pages/
-  1_Riset_&_WebGIS.py      → Kartu portofolio + daftar modul (sync otomatis)
-  2_Project_Lapangan.py    → Dokumentasi lapangan dari content/lapangan/
-  3_Pengalaman_&_riset.py  → Metodologi & alur kerja
-  4_Kontak.py              → Kontak & tombol email
-content/lapangan/          → ✍️ INPUT PROJECT LAPANGAN (lihat README di dalamnya)
-data/research.py           → Metadata lokasi riset & portofolio
-data/rs_sync.json          → Hasil sync otomatis modul RS (jangan edit manual)
-utils/theme.py             → Sistem tema (Otomatis/Terang/Gelap) — satu sumber styling
-scripts/sync_rs.py         → Script sync README Forestry_RS & RS_Klimatologi
-DESIGN_RULES.md            → 📐 Aturan baku UI/UX (wajib dibaca sebelum ubah desain)
+  1_Riset_&_WebGIS.py      → Portfolio cards + auto-synced module list
+  2_Project_Lapangan.py    → Field documentation from content/lapangan/
+  3_Pengalaman_&_riset.py  → Field expertise (social, hydrology, carbon, conservation) + skills radar
+  4_Kontak.py              → Contact & mailto button
+content/lapangan/          → ✍️ FIELD PROJECT INPUT (see README inside; EN + optional ID)
+data/research.py           → Bilingual research site metadata & portfolios
+data/rs_sync.json          → Auto-synced RS module data (do not edit manually)
+utils/i18n.py              → 🌐 Translation dictionary (EN/ID) — all UI strings live here
+utils/theme.py             → 🎨 Theme system (auto/light/dark) + animations — single styling source
+scripts/sync_rs.py         → Sync script for Forestry_RS & RS_Klimatologi READMEs
+DESIGN_RULES.md            → 📐 Binding UI/UX contract (read before changing design)
 ```
 
 ## ✍️ Menambah Project Lapangan
@@ -61,11 +64,12 @@ dari README **Forestry_RS** dan **RS_Klimatologi**, lalu memperbarui
 | `RS_SYNC_TOKEN` | Repo ini | ❌ Tidak perlu (repo RS publik). Isi dengan fine-grained PAT hanya jika repo RS diprivatkan |
 | `PORTFOLIO_PAT` | Repo RS | ❌ Opsional — hanya untuk trigger instan `repository_dispatch` |
 
-## 🎨 Desain
+## 🎨 Design & Language
 
-Aturan baku UI/UX ada di [`DESIGN_RULES.md`](DESIGN_RULES.md). Otomatisasi hanya
-mengubah **data/konten**, tidak pernah kode UI. Tema mengikuti preferensi
-perangkat pengunjung (bisa dipaksa Terang/Gelap via sidebar).
+Binding UI/UX rules: [`DESIGN_RULES.md`](DESIGN_RULES.md). Automation only
+touches **data/content**, never UI code. Theme follows the visitor's device
+preference (override via sidebar). Language toggle: **English ⇄ Bahasa
+Indonesia** — field projects support `index.md` (EN) + optional `index.id.md`.
 
 ## 🚀 Menjalankan Lokal
 

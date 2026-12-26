@@ -1,20 +1,14 @@
-import streamlit as st
 from urllib.parse import quote
 
-from utils.theme import apply_theme
+import streamlit as st
 
-st.set_page_config(page_title="Kontak & Kolaborasi", page_icon="📞", layout="wide")
-apply_theme()
+from utils.i18n import t
 
 EMAIL = "aalrasyidharun420@gmail.com"
 
-st.markdown('<div class="section-label">Kontak</div>', unsafe_allow_html=True)
-st.title("📞 Kontak & Kolaborasi")
-st.markdown("""
-Tertarik berdiskusi, berkolaborasi dalam riset lingkungan, atau pengembangan
-aplikasi data spasial? Saya terbuka untuk kolaborasi riset, proyek WebGIS,
-dan diskusi penginderaan jauh.
-""")
+st.markdown(f'<div class="section-label">{t("contact_label")}</div>', unsafe_allow_html=True)
+st.title(t("contact_title"))
+st.markdown(t("contact_intro"))
 
 col_c1, col_c2, col_c3 = st.columns(3)
 
@@ -33,15 +27,15 @@ with col_c3:
 
 st.divider()
 
-st.subheader("✉️ Mulai Percakapan")
-st.markdown("Klik tombol di bawah — aplikasi email Anda akan terbuka dengan alamat saya sudah terisi.")
+st.subheader(t("contact_start"))
+st.markdown(t("contact_mailto_hint"))
 
-subjek = quote("Kolaborasi Riset / Geospasial — via Portofolio Streamlit")
-isi = quote("Halo Harun,\n\nSaya menemukan portofolio Anda dan tertarik untuk berdiskusi tentang...\n\nSalam,\n[Nama Anda]")
+subjek = quote(t("mailto_subject"))
+isi = quote(t("mailto_body"))
 st.link_button(
-    "📨 Kirim Email ke Harun",
+    t("contact_btn"),
     f"mailto:{EMAIL}?subject={subjek}&body={isi}",
     type="primary",
 )
 
-st.caption("© 2026 Harun Al Rasyid • Dibangun dengan Python & Streamlit.")
+st.caption(t("footer"))

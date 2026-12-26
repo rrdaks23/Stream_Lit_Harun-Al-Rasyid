@@ -1,52 +1,73 @@
 import streamlit as st
+import plotly.graph_objects as go
 
-from utils.theme import apply_theme
+from utils.i18n import t
+from utils.theme import is_dark
 
-st.set_page_config(page_title="Pengalaman & Riset", page_icon="🌍", layout="wide")
-apply_theme()
+st.markdown(f'<div class="section-label">{t("exp_label")}</div>', unsafe_allow_html=True)
+st.title(t("exp_title"))
+st.markdown(t("exp_intro"))
 
-st.markdown('<div class="section-label">Metodologi</div>', unsafe_allow_html=True)
-st.title("🌍 Pengalaman Lapangan & Metodologi Riset")
-st.markdown("Ringkasan alur kerja penelitian dari akuisisi data lapangan hingga pemodelan komputasi.")
-
-col1, col2 = st.columns(2, gap="large")
-
-with col1:
-    with st.container(border=True):
-        st.subheader("🛰️ Pemrosesan Cloud & Remote Sensing")
-        st.markdown("""
-        * Pemrosesan citra satelit multitemporal (**Sentinel-2 & Landsat**) secara terdistribusi melalui **Google Earth Engine (GEE)**.
-        * Ekstraksi parameter biofisik seperti indeks vegetasi (**NDVI**) dan suhu permukaan daratan (**LST**) untuk analisis *Urban Heat Island* (UHI).
-        * Pelatihan model *Machine Learning* (**Random Forest, LSTM, PINN**) menggunakan Google Colab untuk estimasi biomassa dan tutupan lahan.
-        """)
-
-with col2:
-    with st.container(border=True):
-        st.subheader("🧭 Survei Lapangan & Konservasi Tanah dan Air")
-        st.markdown("""
-        * Validasi titik koordinat sampel lapangan dan pemetaan batas lahan menggunakan **GPS Garmin Montana** dan **QGIS**.
-        * Pemodelan hidrologi Daerah Aliran Sungai (DAS) menggunakan metode **SCS-CN** untuk evaluasi limpasan permukaan.
-        * Perencanaan teknik **Konservasi Tanah dan Air (KTA)** sipil maupun vegetatif berdasarkan tingkat bahaya erosi.
-        """)
+with st.container(border=True):
+    st.subheader(t("exp_rs_title"))
+    st.markdown(t("exp_rs_body"))
 
 st.divider()
 
-st.markdown('<div class="section-label">Alur Kerja</div>', unsafe_allow_html=True)
-st.subheader("🔄 Dari Satelit hingga Keputusan")
+# --- FIELD DATA ACQUISITION EXPERTISE ---
+st.subheader(t("exp_field_title"))
+f1, f2 = st.columns(2, gap="large")
+f3, f4 = st.columns(2, gap="large")
+for col, key in (
+    (f1, "social"), (f2, "hydro"), (f3, "carbon"), (f4, "kta"),
+):
+    with col:
+        with st.container(border=True):
+            st.markdown(f"### {t(f'skill_{key}_title')}")
+            st.markdown(t(f"skill_{key}_body"))
+
+st.divider()
+
+# --- SKILLS RADAR ---
+st.subheader(t("exp_radar_title"))
+st.caption(t("exp_radar_caption"))
+
+categories = [t("radar_rs"), t("radar_ml"), t("radar_gis"), t("radar_hydro"), t("radar_field"), t("radar_web")]
+values = [92, 85, 88, 84, 82, 78]
+accent = "#52B788" if is_dark() else "#2D6A4F"
+grid = "rgba(231,240,234,0.18)" if is_dark() else "rgba(22,36,29,0.15)"
+text_color = "#E7F0EA" if is_dark() else "#16241D"
+
+fig = go.Figure(go.Scatterpolar(
+    r=values + values[:1],
+    theta=categories + categories[:1],
+    fill="toself",
+    fillcolor="rgba(82,183,136,0.25)",
+    line=dict(color=accent, width=2.5),
+    marker=dict(size=7, color=accent),
+    hovertemplate="%{theta}: %{r}<extra></extra>",
+))
+fig.update_layout(
+    polar=dict(
+        bgcolor="rgba(0,0,0,0)",
+        radialaxis=dict(visible=True, range=[0, 100], gridcolor=grid, tickfont=dict(color=text_color, size=10)),
+        angularaxis=dict(gridcolor=grid, tickfont=dict(color=text_color, size=12)),
+    ),
+    paper_bgcolor="rgba(0,0,0,0)",
+    font=dict(family="Inter, sans-serif", color=text_color),
+    margin=dict(l=70, r=70, t=30, b=30),
+    height=420,
+    showlegend=False,
+)
+st.plotly_chart(fig, use_container_width=True)
+
+st.divider()
+
+# --- WORKFLOW ---
+st.subheader(t("exp_flow_title"))
 s1, s2, s3, s4 = st.columns(4)
-with s1:
-    with st.container(border=True):
-        st.markdown("**1️⃣ Akuisisi Data**")
-        st.caption("Sentinel-1/2, Landsat, GEDI, CHIRPS, GPM IMERG, ERA5-Land, survei GPS lapangan.")
-with s2:
-    with st.container(border=True):
-        st.markdown("**2️⃣ Pemrosesan Cloud**")
-        st.caption("Google Earth Engine & Python: komposit multitemporal, indeks spektral, ekstraksi fitur.")
-with s3:
-    with st.container(border=True):
-        st.markdown("**3️⃣ Pemodelan**")
-        st.caption("Random Forest, CatBoost, LSTM, PINN, SCS-CN, USLE — validasi spasial dan statistik.")
-with s4:
-    with st.container(border=True):
-        st.markdown("**4️⃣ Visualisasi & Aksi**")
-        st.caption("WebGIS interaktif, peta kartografi, dan rekomendasi pengelolaan berbasis bukti.")
+for col, i in ((s1, 1), (s2, 2), (s3, 3), (s4, 4)):
+    with col:
+        with st.container(border=True):
+            st.markdown(t(f"flow{i}_t"))
+            st.caption(t(f"flow{i}_b"))

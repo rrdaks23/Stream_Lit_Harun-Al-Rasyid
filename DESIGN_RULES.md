@@ -35,24 +35,36 @@ permintaan eksplisit pemilik, dan wajib mematuhi aturan di bawah.
 
 ## 3. Konten & Data
 
-- Bahasa: Indonesia; istilah teknis Inggris boleh (italic untuk istilah asing).
+- **Bahasa**: default **English**, toggle **Bahasa Indonesia** di sidebar.
+  Semua string UI wajib melalui `t()` di `utils/i18n.py` — dilarang teks
+  hardcoded di halaman. Konten lapangan: `index.md` (EN) + opsional
+  `index.id.md` (ID).
 - Angka/klaim harus berasal dari data nyata (README repo, hasil riset) —
   dilarang data dummy/placeholder.
-- Peta: folium, marker hijau = kehutanan, biru = klimatologi,
-  oranye = project lapangan. Popup maksimal 260px, berisi ringkasan + tautan.
+- Peta: folium dengan basemap **Esri World Imagery** (+overlay label Esri);
+  marker hijau = kehutanan, biru = klimatologi, oranye = project lapangan.
+  Popup maksimal 260px, berisi ringkasan + tautan.
 - Konten eksternal (README repo RS) tidak dirender utuh di web — hanya
   metadata terstruktur via `data/rs_sync.json`.
 - Project lapangan: satu folder = satu `index.md` berfrontmatter
   (lihat `content/lapangan/README.md`).
 
-## 4. Otomatisasi
+## 4. Animasi & Interaktivitas
+
+- Animasi hanya CSS (tanpa iframe/JS hack): hover lift, hero contour drift,
+  reveal-on-scroll via `animation-timeline: view()` di dalam `@supports`.
+- Wajib menghormati `prefers-reduced-motion`.
+- Chart: plotly, warna mengikuti mode tema, latar transparan.
+- Komponen baru wajib terbaca di mode terang, gelap, dan kedua bahasa.
+
+## 5. Otomatisasi
 
 - `scripts/sync_rs.py` hanya menulis `data/rs_sync.json`.
 - Workflow sync tidak boleh menyentuh file UI; commit bot memakai
   pesan `chore: sync RS portfolio data [skip ci]`.
 - Perubahan desain besar = keputusan pemilik repo, bukan hasil CI.
 
-## 5. Kualitas
+## 6. Kualitas
 
 - Tidak ada `!important` baru di luar `utils/theme.py`.
 - Tidak ada dependensi baru tanpa kebutuhan nyata.
