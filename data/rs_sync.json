@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-26T19:28:32+00:00",
+  "repos": {
+    "Forestry_RS": {
+      "web_url": "https://rrdaks23.github.io/Forestry_RS/",
+      "repo_url": "https://github.com/rrdaks23/Forestry_RS",
+      "jumlah_modul": 5,
+      "modules": [
+        {
+          "no": "01",
+          "judul": "Mangrove Angke — Pemetaan Baseline & Desain Plot Sampling Mangrove Angke",
+          "lokasi_sensor": "Angke, Jakarta — Sentinel-1/2, GEE",
+          "ringkasan": "Baseline 48,38 ha mangrove Angke; evaluasi Hybrid CAE-cLHS vs K-Means/GMM untuk sampling plot 20x20m.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "02",
+          "judul": "Benteng Ekologis — Evaluasi Efektivitas TN Gunung Leuser (2019–2025)",
+          "lokasi_sensor": "TN Gunung Leuser, Aceh-Sumut — Landsat 8/9, Sentinel-1/2, VIIRS",
+          "ringkasan": "Evaluasi fungsi TNGL sebagai penyimpan karbon (+7,38 Ton/Ha) & pendingin mikro (-5,29°C) via Welch t-test & RF/LSTM.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "03",
+          "judul": "Biomass Modelling — Pemodelan Biomassa Atas Permukaan (AGB)",
+          "lokasi_sensor": "Sumatera Barat — Sentinel-1/2, ESA CCI AGB",
+          "ringkasan": "Regresi Random Forest 500 pohon berbasis GEE & ESA CCI AGB 2020 untuk pemetaan dinamika biomassa 2021–2025.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "04",
+          "judul": "PROSAIL PINN — Inversi RTM PROSAIL Berbasis PINN & Sentinel-2",
+          "lokasi_sensor": "Kabupaten Agam, Sumbar — Sentinel-2, GEDI, CHIRPS, ERA5",
+          "ringkasan": "Inversi fisika PROSAIL via PINN kuartalan (LAI, Cab, Cw) terhadap stres kekeringan & validasi 21.756 shot GEDI L2B.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "05",
+          "judul": "Trofik TNGC — Analisis Fragmentasi Rantai Makanan TNGC",
+          "lokasi_sensor": "TN Gunung Ciremai, Jabar — Dynamic World, CHIRPS, GBIF, BIG",
+          "ringkasan": "SDM Spatial Block CV gilda trofik, pemetaan 7.377 ha Dry-Season Refugia & kode mismatch biner (111 vs 110).",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        }
+      ]
+    },
+    "RS_Klimatologi": {
+      "web_url": "https://rrdaks23.github.io/RS_Klimatologi/",
+      "repo_url": "https://github.com/rrdaks23/RS_Klimatologi",
+      "jumlah_modul": 4,
+      "modules": [
+        {
+          "no": "01",
+          "judul": "UHI Payakumbuh 2018-2026",
+          "lokasi_sensor": "Kota Payakumbuh, Sumbar — Sentinel-2 (10m), Landsat 8/9 (30m LST)",
+          "ringkasan": "Analisis dinamika vegetasi ($\\\\Delta\\\\text{NDVI}$) dan kenaikan suhu permukaan ($+2{,}48\\^\\circ\\\\text{C}$) akibat UHI dari 2018 hingga 2026.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "02",
+          "judul": "Potensi PLTS Kalimantan",
+          "lokasi_sensor": "Pulau Kalimantan — GHI, PVOUT, VIIRS, CatBoost ML",
+          "ringkasan": "Pemodelan kelayakan geospasial & tekno-ekonomi 10 tapak PLTS 50 Ha (375 MWp) target COD 2030 ($R^2 = 0{,}9667$, LCOE $\\\\text{USD } 0{,}0524/\\\\text{kWh}$).",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "03",
+          "judul": "Das Cileungsi",
+          "lokasi_sensor": "Sub-DAS Cileungsi, Jabar — CHIRPS, GPM IMERG, Stasiun Lapangan",
+          "ringkasan": "Interkalibrasi & koreksi bias kuantil empiris (EQM) produk presipitasi satelit terhadap jaringan penakar hujan lapangan.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "04",
+          "judul": "Analisis Potensi PLTS Terapung Danau Talang",
+          "lokasi_sensor": "Danau Talang, Sumbar — JRC Water, DEM 30m, ERA5-Land, LSTM",
+          "ringkasan": "Studi potensi PLTS Terapung (Floating PV) pada danau kaldera vulkanik dengan penanganan efektivitas cooling effect dan bayangan topografi.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        }
+      ]
+    }
+  }
+}

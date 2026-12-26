@@ -1,0 +1,42 @@
+name: Sync RS Portfolios
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 04:00 WIB setiap hari
+  workflow_dispatch:        # tombol "Run workflow" manual di tab Actions
+  repository_dispatch:
+    types: [rs-updated]     # trigger instan dari repo RS (lihat README)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-rs
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync module data from RS repositories
+        env:
+          RS_SYNC_TOKEN: ${{ secrets.RS_SYNC_TOKEN }}
+        run: python scripts/sync_rs.py
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rs_sync.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan data."
+          else
+            git commit -m "chore: sync RS portfolio data [skip ci]"
+            git push
+          fi
