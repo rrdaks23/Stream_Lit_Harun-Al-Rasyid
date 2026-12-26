@@ -2,31 +2,21 @@ from pathlib import Path
 
 import streamlit as st
 
-from utils.theme import apply_theme
+from utils.i18n import t, lang
 from utils.content_loader import load_lapangan, render_markdown_with_images
 
-st.set_page_config(page_title="Project Lapangan", page_icon="🥾", layout="wide")
-apply_theme()
+st.markdown(f'<div class="section-label">{t("field_label")}</div>', unsafe_allow_html=True)
+st.title(t("field_title"))
+st.markdown(t("field_intro"))
 
-st.markdown('<div class="section-label">Kegiatan Lapangan</div>', unsafe_allow_html=True)
-st.title("🥾 Project Lapangan")
-st.markdown("""
-Dokumentasi survei, konservasi, dan pengabdian masyarakat di lapangan.
-Project dengan koordinat otomatis tampil di **peta sebaran riset** halaman utama.
-""")
-
-projects = load_lapangan()
+projects = load_lapangan(lang())
 
 if not projects:
-    st.info("""
-    📂 Belum ada project lapangan. Tambahkan folder project di `content/lapangan/`
-    (salin dari `_template/`), lalu push ke GitHub — halaman ini akan memuatnya otomatis.
-    Panduan lengkap: `content/lapangan/README.md`.
-    """)
+    st.info(t("field_empty"))
 else:
-    kategori_list = ["Semua"] + sorted({p.get("kategori", "Lainnya") for p in projects})
-    pilihan = st.selectbox("Filter kategori:", kategori_list)
-    tampil = projects if pilihan == "Semua" else [p for p in projects if p.get("kategori", "Lainnya") == pilihan]
+    kategori_list = [t("filter_all")] + sorted({p.get("kategori", "Lainnya") for p in projects})
+    pilihan = st.selectbox(t("field_filter"), kategori_list)
+    tampil = projects if pilihan == t("filter_all") else [p for p in projects if p.get("kategori", "Lainnya") == pilihan]
 
     for proj in tampil:
         with st.container(border=True):
@@ -44,9 +34,9 @@ else:
             if proj.get("ringkasan"):
                 st.write(proj["ringkasan"])
             if proj.get("tools"):
-                st.markdown("**Peralatan/Metode:** " + " ".join(f"`{t}`" for t in proj["tools"]))
+                st.markdown(t("field_tools") + " " + " ".join(f"`{x}`" for x in proj["tools"]))
 
-            with st.expander("📖 Dokumentasi Lengkap"):
+            with st.expander(t("field_doc_expander")):
                 render_markdown_with_images(proj["body"], Path(proj["dir"]))
 
             img_dir = Path(proj["dir"]) / "images"
@@ -56,10 +46,10 @@ else:
                     if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
                 )
                 if fotos:
-                    with st.expander(f"📷 Galeri Foto ({len(fotos)})"):
+                    with st.expander(f"{t('field_gallery')} ({len(fotos)})"):
                         cols = st.columns(min(3, len(fotos)))
                         for i, foto in enumerate(fotos):
                             cols[i % 3].image(str(foto), use_container_width=True)
 
 st.divider()
-st.caption("© 2026 Harun Al Rasyid • Konten dimuat otomatis dari folder content/lapangan/")
+st.caption(t("field_footer"))

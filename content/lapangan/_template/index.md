@@ -1,33 +1,41 @@
 ---
-judul: "Nama Project Lapangan"
+judul: "Field Project Name"
 tanggal: 2026-12-27
-lokasi: "Desa/Kecamatan, Kabupaten, Provinsi"
+lokasi: "Village/District, Regency, Province"
 lat: -0.2202
 lon: 100.6308
-kategori: "Konservasi Tanah & Air"
+kategori: "Soil & Water Conservation"
 tools: ["GPS Garmin Montana", "QGIS", "SCS-CN"]
-ringkasan: "Satu-dua kalimat inti kegiatan dan hasil utama."
-status: "Selesai"
+ringkasan: "One or two sentences on the core activity and key result."
+status: "Completed"
 ---
 
-## 🎯 Latar Belakang & Tujuan
+## 🎯 Background & Objectives
 
-Jelaskan konteks kegiatan, mitra/lembaga, dan tujuan lapangan.
+Context of the activity, partners/institutions, and field objectives.
 
-## 🧭 Metodologi
+## 🧭 Methodology
 
-Alat, metode pengukuran, jumlah titik sampel, periode kegiatan.
+Instruments, measurement methods, number of sample points, activity period.
 
-## 📊 Hasil Utama
+## 📊 Key Results
 
-Temuan kunci, angka penting, dan rekomendasi.
+Main findings, important figures, and recommendations.
 
-## 📷 Dokumentasi
+## 📷 Documentation
 
-Letakkan foto di folder `images/` lalu tampilkan di sini:
+Place photos in the `images/` folder and reference them here:
 
-![Kegiatan lapangan](images/foto_01.jpg)
+![Field activity](images/foto_01.jpg)
 
-## 💡 Refleksi
+## 💡 Reflection
 
-Pelajaran dan tindak lanjut.
+Lessons learned and follow-up.
+
+<!--
+Bilingual support / Dukungan dwibahasa:
+- This file (index.md) is the default — write it in English.
+- Optional: add index.id.md (same frontmatter, Indonesian content).
+  The web shows index.id.md when visitors select Bahasa Indonesia,
+  and falls back to index.md when it doesn't exist.
+-->
