@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T00:26:47+00:00",
+  "generated_at": "2026-12-29T03:19:43+00:00",
   "repos": {
     "Forestry_RS": {
       "web_url": "https://rrdaks23.github.io/Forestry_RS/",
@@ -39,6 +39,41 @@
           "judul": "Trofik TNGC — Analisis Fragmentasi Rantai Makanan TNGC",
           "lokasi_sensor": "TN Gunung Ciremai, Jabar — Dynamic World, CHIRPS, GBIF, BIG",
           "ringkasan": "SDM Spatial Block CV gilda trofik, pemetaan 7.377 ha Dry-Season Refugia & kode mismatch biner (111 vs 110).",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        }
+      ]
+    },
+    "RS_Klimatologi": {
+      "web_url": "https://rrdaks23.github.io/RS_Klimatologi/",
+      "repo_url": "https://github.com/rrdaks23/RS_Klimatologi",
+      "jumlah_modul": 4,
+      "modules": [
+        {
+          "no": "01",
+          "judul": "UHI Payakumbuh 2018-2026",
+          "lokasi_sensor": "Kota Payakumbuh, Sumbar — Sentinel-2 (10m), Landsat 8/9 (30m LST)",
+          "ringkasan": "Analisis dinamika vegetasi ($\\\\Delta\\\\text{NDVI}$) dan kenaikan suhu permukaan ($+2{,}48\\^\\circ\\\\text{C}$) akibat UHI dari 2018 hingga 2026.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "02",
+          "judul": "Potensi PLTS Kalimantan",
+          "lokasi_sensor": "Pulau Kalimantan — GHI, PVOUT, VIIRS, CatBoost ML",
+          "ringkasan": "Pemodelan kelayakan geospasial & tekno-ekonomi 10 tapak PLTS 50 Ha (375 MWp) target COD 2030 ($R^2 = 0{,}9667$, LCOE $\\\\text{USD } 0{,}0524/\\\\text{kWh}$).",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "03",
+          "judul": "Das Cileungsi",
+          "lokasi_sensor": "Sub-DAS Cileungsi, Jabar — CHIRPS, GPM IMERG, Stasiun Lapangan",
+          "ringkasan": "Interkalibrasi & koreksi bias kuantil empiris (EQM) produk presipitasi satelit terhadap jaringan penakar hujan lapangan.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "04",
+          "judul": "Analisis Potensi PLTS Terapung Danau Talang",
+          "lokasi_sensor": "Danau Talang, Sumbar — JRC Water, DEM 30m, ERA5-Land, LSTM",
+          "ringkasan": "Studi potensi PLTS Terapung (Floating PV) pada danau kaldera vulkanik dengan penanganan efektivitas cooling effect dan bayangan topografi.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         }
       ]
