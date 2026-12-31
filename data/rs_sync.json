@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T01:44:04+00:00",
+  "generated_at": "2026-12-31T01:26:33+00:00",
   "repos": {
     "Forestry_RS": {
       "web_url": "https://rrdaks23.github.io/Forestry_RS/",
@@ -8,37 +8,37 @@
       "modules": [
         {
           "no": "01",
-          "judul": "Mangrove Angke — Pemetaan Baseline & Desain Plot Sampling Mangrove Angke",
-          "lokasi_sensor": "Angke, Jakarta — Sentinel-1/2, GEE",
-          "ringkasan": "Baseline 48,38 ha mangrove Angke; evaluasi Hybrid CAE-cLHS vs K-Means/GMM untuk sampling plot 20x20m.",
+          "judul": "Mangrove Angke — `01 Mangrove Angke.ipynb`",
+          "lokasi_sensor": "Kawasan Mangrove Angke, Jakarta — `Sentinel-2 SR`, `Sentinel-1 SAR`",
+          "ringkasan": "Pemetaan baseline 48,38 ha mangrove sejati (98,02% kerapatan lebat). Optimasi penentuan 30 plot ukur menggunakan model `Hybrid CAE cLHS` (Score 0,7500; KS Similarity 0,7081) yang terbukti bebas bias K-Means.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
           "no": "02",
-          "judul": "Benteng Ekologis — Evaluasi Efektivitas TN Gunung Leuser (2019–2025)",
-          "lokasi_sensor": "TN Gunung Leuser, Aceh-Sumut — Landsat 8/9, Sentinel-1/2, VIIRS",
-          "ringkasan": "Evaluasi fungsi TNGL sebagai penyimpan karbon (+7,38 Ton/Ha) & pendingin mikro (-5,29°C) via Welch t-test & RF/LSTM.",
+          "judul": "Benteng Ekologis TNGL — `02 Benteng ekologis.ipynb`",
+          "lokasi_sensor": "TN Gunung Leuser & Buffer 100 km — `Landsat 8/9`, `Sentinel-1/2`, `NASADEM`, `VIIRS`",
+          "ringkasan": "Uji-t Welch 574 titik sampel membuktikan fungsi pendinginan TNGL (LST 22,61 °C vs 27,90 °C; $\\Delta = -5,29$ °C) dan simpanan karbon lebih tinggi (+7,38 Ton/Ha). Model Random Forest estimasi karbon mencapai $R^2 = 0,9994$.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
           "no": "03",
-          "judul": "Biomass Modelling — Pemodelan Biomassa Atas Permukaan (AGB)",
-          "lokasi_sensor": "Sumatera Barat — Sentinel-1/2, ESA CCI AGB",
-          "ringkasan": "Regresi Random Forest 500 pohon berbasis GEE & ESA CCI AGB 2020 untuk pemetaan dinamika biomassa 2021–2025.",
+          "judul": "Biomass Modelling — `03 Biomass Modelling.ipynb`",
+          "lokasi_sensor": "Sumatera Barat — `Sentinel-2`, `Sentinel-1 SAR`, `ESA CCI AGB`",
+          "ringkasan": "Estimas biomassa atas permukaan (AGB) tingkat kabupaten/kota menggunakan Random Forest (500 trees) terintegrasi data optik + SAR penembus awan untuk analisis perubahan stok karbon 2021–2025.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
           "no": "04",
-          "judul": "PROSAIL PINN — Inversi RTM PROSAIL Berbasis PINN & Sentinel-2",
-          "lokasi_sensor": "Kabupaten Agam, Sumbar — Sentinel-2, GEDI, CHIRPS, ERA5",
-          "ringkasan": "Inversi fisika PROSAIL via PINN kuartalan (LAI, Cab, Cw) terhadap stres kekeringan & validasi 21.756 shot GEDI L2B.",
+          "judul": "PROSAIL PINN Inversi — `04 Pemodelan Transfer Radiatif PROSAIL.ipynb`",
+          "lokasi_sensor": "Kabupaten Agam, Sumatera Barat — `Sentinel-2 L2A`, `NASA GEDI`, `CHIRPS`, `ERA5`",
+          "ringkasan": "Inversi model fisik PROSAIL berbasis PINN untuk ekstraksi LAI, $C {ab}$, dan $C w$ pada 20 kuartal (2021–2025). Validasi independen terhadap 21.756 titik NASA GEDI L2B PAI serta pemisahan varians kekeringan.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
           "no": "05",
-          "judul": "Trofik TNGC — Analisis Fragmentasi Rantai Makanan TNGC",
-          "lokasi_sensor": "TN Gunung Ciremai, Jabar — Dynamic World, CHIRPS, GBIF, BIG",
-          "ringkasan": "SDM Spatial Block CV gilda trofik, pemetaan 7.377 ha Dry-Season Refugia & kode mismatch biner (111 vs 110).",
+          "judul": "Fragmentasi Trofik TNGC — `05 Pemodelan Fragmentasi Rantai Makanan TNGC.ipynb`",
+          "lokasi_sensor": "TN Gunung Ciremai & Buffer 5 km — `Dynamic World`, `CHIRPS`, `ERA5`, `DEMNAS`, `GBIF`",
+          "ringkasan": "Pemodelan kesesuaian habitat 15 spesies indikator (574/110 titik GBIF). Pemetaan Dry-Season Refugia (7.377,07 ha), habitat utuh `111` (7.461,87 ha), dan zona defisit predator `110` (5.180,85 ha) lintas elevasi dan zonasi.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         }
       ]
@@ -49,31 +49,31 @@
       "jumlah_modul": 4,
       "modules": [
         {
-          "no": "01",
+          "no": "1",
           "judul": "UHI Payakumbuh 2018-2026",
-          "lokasi_sensor": "Kota Payakumbuh, Sumbar — Sentinel-2 (10m), Landsat 8/9 (30m LST)",
-          "ringkasan": "Analisis dinamika vegetasi ($\\\\Delta\\\\text{NDVI}$) dan kenaikan suhu permukaan ($+2{,}48\\^\\circ\\\\text{C}$) akibat UHI dari 2018 hingga 2026.",
+          "lokasi_sensor": "Kota Payakumbuh — `Sentinel-2 MSI (10m)`, `Landsat 8/9 OLI/TIRS (30m)`",
+          "ringkasan": "Penurunan NDVI (-0,0587) dan kenaikan LST (+2,48 °C). Degradasi vegetasi mencapai 3.024,05 Ha dengan korelasi negatif LST-NDVI memuat r = -0,5746.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
-          "no": "02",
+          "no": "2",
           "judul": "Potensi PLTS Kalimantan",
-          "lokasi_sensor": "Pulau Kalimantan — GHI, PVOUT, VIIRS, CatBoost ML",
-          "ringkasan": "Pemodelan kelayakan geospasial & tekno-ekonomi 10 tapak PLTS 50 Ha (375 MWp) target COD 2030 ($R^2 = 0{,}9667$, LCOE $\\\\text{USD } 0{,}0524/\\\\text{kWh}$).",
+          "lokasi_sensor": "Pulau Kalimantan — `Global Solar Atlas`, `Copernicus DEM`, `VIIRS`",
+          "ringkasan": "Pemodelan CatBoost 5-Fold Spatial CV ($R^2=0,9667$). Berhasil mengidentifikasi 10 tapak PLTS 50 Ha (375 MWp) dengan rata-rata LCOE USD 0,0524/kWh.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
-          "no": "03",
+          "no": "3",
           "judul": "Das Cileungsi",
-          "lokasi_sensor": "Sub-DAS Cileungsi, Jabar — CHIRPS, GPM IMERG, Stasiun Lapangan",
-          "ringkasan": "Interkalibrasi & koreksi bias kuantil empiris (EQM) produk presipitasi satelit terhadap jaringan penakar hujan lapangan.",
+          "lokasi_sensor": "Sub-DAS Cileungsi — `CHIRPS Daily`, `GPM IMERG V07`, `Stasiun BMKG`",
+          "ringkasan": "Koreksi bias presipitasi harian satelit berbasis Empirical Quantile Mapping (EQM) untuk pemodelan debit limpasan permukaan DAS.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
-          "no": "04",
+          "no": "4",
           "judul": "Analisis Potensi PLTS Terapung Danau Talang",
-          "lokasi_sensor": "Danau Talang, Sumbar — JRC Water, DEM 30m, ERA5-Land, LSTM",
-          "ringkasan": "Studi potensi PLTS Terapung (Floating PV) pada danau kaldera vulkanik dengan penanganan efektivitas cooling effect dan bayangan topografi.",
+          "lokasi_sensor": "Danau Talang, Solok — `JRC Global Surface Water`, `Copernicus DEM 30m`",
+          "ringkasan": "Evaluasi kelayakan PLTS Terapung (FPV) memperhitungkan tutupan air permanen (>=80%), tutupan bayangan topografi kaldera, dan prediksi efisiensi termal.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         }
       ]
