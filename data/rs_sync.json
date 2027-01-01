@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:26:33+00:00",
+  "generated_at": "2027-01-01T01:45:36+00:00",
   "repos": {
     "Forestry_RS": {
       "web_url": "https://rrdaks23.github.io/Forestry_RS/",
@@ -46,34 +46,41 @@
     "RS_Klimatologi": {
       "web_url": "https://rrdaks23.github.io/RS_Klimatologi/",
       "repo_url": "https://github.com/rrdaks23/RS_Klimatologi",
-      "jumlah_modul": 4,
+      "jumlah_modul": 5,
       "modules": [
         {
-          "no": "1",
+          "no": "01",
           "judul": "UHI Payakumbuh 2018-2026",
-          "lokasi_sensor": "Kota Payakumbuh — `Sentinel-2 MSI (10m)`, `Landsat 8/9 OLI/TIRS (30m)`",
-          "ringkasan": "Penurunan NDVI (-0,0587) dan kenaikan LST (+2,48 °C). Degradasi vegetasi mencapai 3.024,05 Ha dengan korelasi negatif LST-NDVI memuat r = -0,5746.",
+          "lokasi_sensor": "Kota Payakumbuh, Sumatera Barat — • Sentinel-2 MSI (10m) — • Landsat 8/9 TIRS (30m)",
+          "ringkasan": "Evaluasi degradasi kanopi vegetasi seluas 3.024,05 Ha (ΔNDVI < -0,1) dan peningkatan LST rata-rata +2,48 °C (31,92 °C ke 34,40 °C). Korelasi Pearson menguat dari r = -0,4527 ke -0,5746, menegaskan ketergantungan kenyamanan termal kota terhadap kanopi RTH.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
-          "no": "2",
+          "no": "02",
           "judul": "Potensi PLTS Kalimantan",
-          "lokasi_sensor": "Pulau Kalimantan — `Global Solar Atlas`, `Copernicus DEM`, `VIIRS`",
-          "ringkasan": "Pemodelan CatBoost 5-Fold Spatial CV ($R^2=0,9667$). Berhasil mengidentifikasi 10 tapak PLTS 50 Ha (375 MWp) dengan rata-rata LCOE USD 0,0524/kWh.",
+          "lokasi_sensor": "Pulau Kalimantan (1.941 Sampel) — • Sentinel-1 SAR (VV/VH) — • Copernicus GLO-30 DEM — • VIIRS Radiance & ERA5-Land — • Global Solar Atlas (GHI, PVOUT)",
+          "ringkasan": "Pemodelan geospasial kelayakan PLTS utilitas (50 Ha/tapak) dengan CatBoost (R² = 0,9667) dan K-Means++. Menghasilkan 10 tapak prioritas berkapasitas 375 MWp dengan rata-rata LCOE USD 0,0524/kWh, NPV USD 88,88 Juta, dan payback period 7,93 tahun.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
-          "no": "3",
+          "no": "03",
           "judul": "Das Cileungsi",
-          "lokasi_sensor": "Sub-DAS Cileungsi — `CHIRPS Daily`, `GPM IMERG V07`, `Stasiun BMKG`",
-          "ringkasan": "Koreksi bias presipitasi harian satelit berbasis Empirical Quantile Mapping (EQM) untuk pemodelan debit limpasan permukaan DAS.",
+          "lokasi_sensor": "DAS Cileungsi, Jawa Barat — • CHIRPS Daily (0,05°) — • NASA GPM IMERG V07 (0,1°) — • ECMWF ERA5-Land Daily Aggr — • Stasiun In-Situ Lapangan",
+          "ringkasan": "Harmonisasi dan koreksi bias statistik (Empirical Quantile Mapping - EQM) presipitasi satelit harian multi-grid hulu-hilir DAS Cileungsi periode 2019–2025. Mengeliminasi underestimasi hujan ekstrem pemicu banjir kilat di kawasan hilir Bekasi.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         },
         {
-          "no": "4",
+          "no": "04",
           "judul": "Analisis Potensi PLTS Terapung Danau Talang",
-          "lokasi_sensor": "Danau Talang, Solok — `JRC Global Surface Water`, `Copernicus DEM 30m`",
-          "ringkasan": "Evaluasi kelayakan PLTS Terapung (FPV) memperhitungkan tutupan air permanen (>=80%), tutupan bayangan topografi kaldera, dan prediksi efisiensi termal.",
+          "lokasi_sensor": "Danau Talang, Solok, Sumbar — • JRC Global Surface Water — • Copernicus DEM GLO-30 & SRTM — • ERA5-Land Reanalysis — • Deep Learning LSTM / SVR",
+          "ringkasan": "Kajian tekno-limnologi PLTS Terapung (FPV) kaldera vulkanik. Memperhitungkan efek bayangan orografis lereng (hillshade 3 waktu), dinamika kestabilan muka air permanen (GSW ≥ 80%), serta peredaman termal air danau terhadap efisiensi sel fotovoltaik.",
+          "colab": "https://colab.research.google.com/assets/colab-badge.svg"
+        },
+        {
+          "no": "05",
+          "judul": "Setiabudi Panel",
+          "lokasi_sensor": "Kecamatan Setiabudi, Jakarta Selatan — • JAXA AW3D30 / DSM Urban — • OpenStreetMap 3D Footprints — • ERA5-Land Solar Radiation — • Sky View Factor (SVF)",
+          "ringkasan": "Estimasi kapasitas terpasang solar rooftop di kawasan CBD berkerapatan tinggi. Mengisolasi atap efektif terhadap efek saling membayangi gedung bertingkat (shading losses), mengkalkulasi yield energi tahunan, serta potensi dekarbonisasi emisi perkotaan.",
           "colab": "https://colab.research.google.com/assets/colab-badge.svg"
         }
       ]
